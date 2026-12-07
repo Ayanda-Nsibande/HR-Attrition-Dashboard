@@ -28,4 +28,16 @@ The dashboard analyzes a dataset of 1,470 employees, utilizing a predictive Logi
 
 ## Key Insights & Business Value
 
-1. **Predictive Risk Identification**
+1. **Predictive Risk Identification:** Logistic regression (threshold >0.5) tested 294 employees (20% test set) and flagged 4 specific individuals as 'High Risk' (IDs: 1269, 1077, 1427, 1382) with probabilities 52%-57%. Allows HR to do proactive stay interviews instead of reacting after resigning.
+
+2. **Attrition by Job Satisfaction:** By filtering for actual leavers, highest raw volume of departures occurs among employees with Job Satisfaction level 3, closely followed by level 1.
+
+3. **Impact of Overtime:** Strong correlation between overtime and attrition. Proportion leaving who work overtime is significantly higher than those who do not, highlighting major burnout risk.
+
+4. **Demographics & Travel:** Workforce predominantly male (56%), most fall into 'Travel Rarely' category (1,041 employees). Avg Job Satisfaction 2.73/5.00 - systemic disengagement signal.
+
+## Dashboard Components
+
+- 📈 **High Risk Watchlist:** Table detailing Employee IDs, Predicted Leave status, and exact probability scores for flagged individuals.
+- 📊 **Attrition Breakdowns:** Visualizations comparing attrition against Job Satisfaction, Business Travel frequency, Overtime, and Marital Status.
+- 🎯 **KPI Cards:** High Risk Count (4), Total Employees Tested (294), Avg Job Satisfaction
