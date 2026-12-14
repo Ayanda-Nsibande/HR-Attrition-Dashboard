@@ -1,3 +1,4 @@
+![HR Attrition Dashboard](HR_Attrition_Dashboard.png)
 # HR Analytics Dashboard - High Risk Analysis
 
 ## Project Overview
