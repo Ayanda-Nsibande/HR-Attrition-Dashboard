@@ -29,13 +29,31 @@ The dashboard analyzes a dataset of 1,470 employees, utilizing a predictive Logi
 
 ## Key Insights & Business Value
 
-1. **Predictive Risk Identification:** Logistic regression (threshold >0.5) tested 294 employees (20% test set) and flagged 4 specific individuals as 'High Risk' (IDs: 1269, 1077, 1427, 1382) with probabilities 52%-57%. Allows HR to do proactive stay interviews instead of reacting after resigning.
 
-2. **Attrition by Job Satisfaction:** By filtering for actual leavers, highest raw volume of departures occurs among employees with Job Satisfaction level 3, closely followed by level 1.
+**Predictive Risk Identification (Power BI & Logistic Regression)
 
-3. **Impact of Overtime:** Strong correlation between overtime and attrition. Proportion leaving who work overtime is significantly higher than those who do not, highlighting major burnout risk.
+• Evaluating the 294 test-set employees (20% test split) with Logistic Regression (threshold > 0.50) flagged 4 high-risk individuals (Employee IDs: 1269, 1077, 1427, 1382) with leave probabilities between 52% and 57%.
+• Enables HR to conduct proactive stay interviews before employees resign.
 
-4. **Demographics & Travel:** Workforce predominantly male (56%), most fall into 'Travel Rarely' category (1,041 employees). Avg Job Satisfaction 2.73/5.00 - systemic disengagement signal.
+**Impact of Overtime — Strongest Driver (SAS & R)
+
+• Overall baseline attrition is 16.12% (237 of 1,470 employees).
+• SAS Chi-Square testing confirmed a highly significant link between overtime and turnover (χ² = 89.04, p < 0.0001, Cramer's V = 0.2461): employees working overtime leave at 30.53%, nearly 3x higher than non-overtime staff (10.44%), highlighting a major burnout risk.
+
+**Attrition by Job Satisfaction
+
+• By Attrition Rate (SAS PROC FREQ, χ² = 17.51, p = 0.0006): Employees at the lowest satisfaction tier (Level 1) had the highest turnover rate at 22.84%, more than double Level 4 (11.33%).
+• By Raw Volume (Power BI): Filtering strictly for actual leavers (n = 237), the highest raw headcount of departures occurred in Level 3 (73 leavers), closely followed by Level 1 (66 leavers).
+• Overall Engagement: Average job satisfaction across the workforce is 2.73 / 4.00, signaling broad disengagement risk.
+
+**Demographics, Travel & Department Breakdowns (SAS & Power BI)
+
+• Workforce Demographics: The workforce is predominantly male (56%), with single employees experiencing significantly higher turnover (25.53%) than married (12.48%) or divorced (10.09%) staff (χ² = 46.16, p < 0.0001).
+• Business Travel (χ² = 24.18, p < 0.0001): Most employees fall into the Travel Rarely category (1,043 employees; 14.96% attrition), while Frequent Travellers leave at 24.91%—more than 3x the rate of non-travellers (8.00%).
+• Department (χ² = 10.80, p = 0.0045): Sales recorded the highest attrition rate (20.63%), followed by HR (19.05%) and R&D (13.84%).
+
+
+
 
 ## Dashboard Components
 
