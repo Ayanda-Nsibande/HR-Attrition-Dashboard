@@ -59,6 +59,18 @@ SELECT
       MonthlyIncome
 FROM HR_Attrition;
 
+-- Duplicate EmployeeNumber
+SELECT EmployeeNumber, COUNT(*) AS cnt
+FROM HR_Attrition
+GROUP BY EmployeeNumber
+HAVING COUNT(*) > 1;
+
+-- Duplicate full rows
+SELECT Attrition, Age, Department, JobRole, MonthlyIncome, COUNT(*)
+FROM HR_Attrition
+GROUP BY Attrition, Age, Department, JobRole, MonthlyIncome
+HAVING COUNT(*) > 1;
+
 #employees who left 
 SELECT *
 FROM HR_Attrition_Filtered 
