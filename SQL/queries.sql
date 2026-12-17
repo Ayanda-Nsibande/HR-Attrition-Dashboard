@@ -70,6 +70,17 @@ SELECT Attrition, Age, Department, JobRole, MonthlyIncome, COUNT(*)
 FROM HR_Attrition
 GROUP BY Attrition, Age, Department, JobRole, MonthlyIncome
 HAVING COUNT(*) > 1;
+--Null Columns
+SELECT
+  SUM(CASE WHEN Age IS NULL THEN 1 ELSE 0 END) AS Null_Age,--if count is 1 there a null else 0 no null found 
+  SUM(CASE WHEN Attrition IS NULL THEN 1 ELSE 0 END) AS Null_Attrition,
+  SUM(CASE WHEN Department IS NULL THEN 1 ELSE 0 END) AS Null_Department,
+  SUM(CASE WHEN JobRole IS NULL THEN 1 ELSE 0 END) AS Null_JobRole,
+  SUM(CASE WHEN MonthlyIncome IS NULL THEN 1 ELSE 0 END) AS Null_MonthlyIncome,
+  SUM(CASE WHEN OverTime IS NULL THEN 1 ELSE 0 END) AS Null_OverTime,
+  SUM(CASE WHEN JobSatisfaction IS NULL THEN 1 ELSE 0 END) AS Null_JobSatisfaction,
+  SUM(CASE WHEN EmployeeNumber IS NULL THEN 1 ELSE 0 END) AS Null_EmployeeNumber
+FROM HR_Attrition;
 
 --employees who left 
 SELECT *
