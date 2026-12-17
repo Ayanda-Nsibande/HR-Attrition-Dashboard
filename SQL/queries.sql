@@ -59,55 +59,55 @@ SELECT
       MonthlyIncome
 FROM HR_Attrition;
 
--- Duplicate EmployeeNumber
+--Duplicate EmployeeNumber
 SELECT EmployeeNumber, COUNT(*) AS cnt
 FROM HR_Attrition
 GROUP BY EmployeeNumber
 HAVING COUNT(*) > 1;
 
--- Duplicate full rows
+--Duplicate full rows
 SELECT Attrition, Age, Department, JobRole, MonthlyIncome, COUNT(*)
 FROM HR_Attrition
 GROUP BY Attrition, Age, Department, JobRole, MonthlyIncome
 HAVING COUNT(*) > 1;
 
-#employees who left 
+--employees who left 
 SELECT *
 FROM HR_Attrition_Filtered 
 WHERE Attrition = "Yes";
 
-#howm many employees in each department 
+--howm many employees in each department 
 SELECT Department, COUNT(*) AS departments
 FROM HR_Attrition_filtered
 GROUP BY Department  
 ORDER BY Department ASC ;
 
-# employees who work overtime in each deparment that left 
+--employees who work overtime in each deparment that left 
 SELECT OverTime , Department , COUNT(*) AS  Total_Ovetime
 FROM HR_Attrition_Filtered 
 WHERE Attrition ="Yes"
 GROUP BY Department ;
 
-#how many employees are satisfied about the job 
-#set condition for if employee is satisfied JObSatisfaction =3,4 
+--how many employees are satisfied about the job 
+--set condition for if employee is satisfied JObSatisfaction =3,4 
 SELECT JobSatisfaction, EmployeeNumber,
 CASE
-    WHEN JobSatisfaction IN(1,2) THEN "Not Satisfied"#when job satisfaction is 1 and 2 they are not satisfied 
-    WHEN JobSatisfaction IN (3,4)THEN " Satisfied" #when job satisfaction is 3 and 4 they are satisfied 
+    WHEN JobSatisfaction IN(1,2) THEN "Not Satisfied"--when job satisfaction is 1 and 2 they are not satisfied 
+    WHEN JobSatisfaction IN (3,4)THEN " Satisfied" --when job satisfaction is 3 and 4 they are satisfied 
     ELSE "UNKNOWN"
     END AS SatisfactionStatus
 FROM HR_Attrition;
 
-#calculate attrition rates of employees who left
+--calculate attrition rates of employees who left
 SELECT
       COUNT(*) AS TotalEMployees,
-      SUM(CASE WHEN Attrition="Yes"THEN 1 ELSE 0 END) AS EmployeesWhoLeft, #counts 1 for every employee who left and 0 for everyone who stayed 
+      SUM(CASE WHEN Attrition="Yes"THEN 1 ELSE 0 END) AS EmployeesWhoLeft, --counts 1 for every employee who left and 0 for everyone who stayed 
       ROUND(
             SUM(CASE WHEN Attrition="Yes"THEN 1 ELSE 0 END)*100.0/COUNT(*),2
             )AS AttritionPercent ##multiply by 100.0 /count(*) and round of to 2 decimal place 
 FROM HR_Attrition_Filtered;
 
-#Attrition ny OverTime
+--Attrition ny OverTime
 SELECT OverTime , COUNT(*),
      ROUND( 
             SUM(CASE WHEN Attrition ="Yes" THEN 1 ELSE 0 END) * 100.1/COUNT(*),2
@@ -115,7 +115,7 @@ SELECT OverTime , COUNT(*),
 FROM HR_Attrition_Filtered
 GROUP BY OverTime;
 
-#MonthlyIncome average by departments  
+--MonthlyIncome average by departments  
 SELECT 
       Department ,
       Attrition,
